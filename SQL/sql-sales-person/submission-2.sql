@@ -1,0 +1,7 @@
+-- Write your query below
+
+SELECT S.NAME FROM SALES_PERSON AS S
+LEFT JOIN ORDERS AS O ON O.SALES_ID = S.SALES_ID
+LEFT JOIN COMPANY AS C ON C.COM_ID = O.COM_ID AND C.NAME = 'CRIMSON'
+group by s.name,S.SALES_ID having count(c.name)=0 ;
+
